@@ -17,6 +17,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--image", type=Path, default=DEFAULT_IMAGE_PATH)
     parser.add_argument("--no-image", action="store_true", help="Answer from text only.")
     parser.add_argument("--embedder", choices=["hf", "hashing"], default="hf")
+    parser.add_argument(
+        "--graph-tool",
+        choices=["mcp", "mcp-stdio", "local"],
+        default="mcp",
+        help="How the graph retriever reaches the graph (default: MCP, in-process server).",
+    )
     parser.add_argument("--user", default="default", help="User id for long-term preferences.")
     parser.add_argument(
         "--memory", type=Path, default=DEFAULT_MEMORY_PATH, help="SQLite file for preferences."
@@ -27,7 +33,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    agent = create_agent(embedder=args.embedder, store=open_store(args.memory))
+    agent = create_agent(
+        embedder=args.embedder, graph_tool=args.graph_tool, store=open_store(args.memory)
+    )
     image_path = None if args.no_image else str(args.image)
     state = run_agent(agent, args.request, image_path=image_path, user_id=args.user)
 
