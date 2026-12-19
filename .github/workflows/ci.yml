@@ -10,6 +10,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --all-groups
-      - run: uv run ruff check .
-      - run: uv run pytest
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --all-groups --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests (language models are faked, embeddings use the hashing embedder)
+        run: uv run pytest -q
+      - name: Retrieval gate (graph precision@5 must stay at or above 0.70)
+        run: >
+          uv run fashion-eval --part retrieval --embedder hashing --out ci-results
+          --min-graph-precision 0.70
+      - name: Agent smoke run through the MCP stdio server
+        run: >
+          uv run fashion-assistant --embedder hashing --graph-tool mcp-stdio --no-image
+          --memory ci-results/prefs.sqlite --show-trace
+          --request "Navy blazer with chinos for a smart casual lunch"

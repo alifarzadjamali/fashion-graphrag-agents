@@ -8,3 +8,4 @@ wheels/
 *.pyc
 .DS_Store
 .memory/
+ci-results/

@@ -181,6 +181,11 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_OLLAMA_MODEL)
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--out", type=Path, default=RESULTS_DIR)
+    parser.add_argument(
+        "--min-graph-precision",
+        type=float,
+        help="Exit with an error if graph precision@k falls below this value.",
+    )
     args = parser.parse_args()
 
     style_graph = build_graph()
@@ -200,6 +205,11 @@ def main() -> None:
         result = {"meta": meta, **evaluate_retrieval(style_graph, index, cases, args.k)}
         (args.out / "retrieval.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(json.dumps(result["summary"], indent=2))
+        precision = result["summary"]["graph"]["precision_at_k"]
+        if args.min_graph_precision is not None and precision < args.min_graph_precision:
+            raise SystemExit(
+                f"Graph precision@{args.k} {precision} is below {args.min_graph_precision}"
+            )
 
     if args.part in ("agent", "all"):
         stylist = ollama_stylist(args.model) if args.stylist == "ollama" else TemplateStylist()
