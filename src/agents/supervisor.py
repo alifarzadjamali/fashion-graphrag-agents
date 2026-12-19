@@ -1,12 +1,21 @@
 """LangGraph supervisor that decides which worker runs next.
 
-Every worker returns to the supervisor. The supervisor reads the state and
-picks the next worker with ``route``, a plain function, so each routing
-decision can be tested without running the workers.
+Every worker returns to the supervisor. The supervisor reads the decision
+variables in the state and picks the next worker with ``route``, a plain
+function, so each routing decision can be tested without running the workers.
 
     START -> intake -> supervisor -> {vision, graph_retriever, vector_retriever,
                                       stylist, critic, finish, refuse}
     every worker -> supervisor;  finish, refuse -> END
+
+Decision variables
+------------------
+evidence_strength  mean score of the top three evidence paths (missing = 0)
+conflicts_found    rule pairs where one rule says "complements", another "clashes"
+critic_verdict     accept | more_evidence | revise
+step_count         supervisor turns so far; ``max_steps`` stops any loop
+evidence_retries   times the critic sent work back for more evidence
+revisions          times the critic sent the draft back to the stylist
 """
 
 from __future__ import annotations
@@ -23,6 +32,7 @@ from src.generation.response_builder import build_answer_text, build_refusal_tex
 from src.knowledge_graph.builder import StyleGraph
 from src.knowledge_graph.hybrid import filter_by_context, merge
 from src.knowledge_graph.linking import link_entities, split_context
+from src.knowledge_graph.retriever import Conflict, EvidencePath, find_conflicts
 from src.knowledge_graph.vector_index import RuleVectorIndex
 from src.schemas import CriticReport
 from src.utils.color_naming import simple_color_name
@@ -35,6 +45,10 @@ WORKERS = ("vision", "graph_retriever", "vector_retriever", "stylist", "critic")
 class AgentConfig:
     top_k: int = 6
     hops: int = 1
+    min_strength: float = 0.45
+    max_evidence_retries: int = 2
+    max_revisions: int = 1
+    max_steps: int = 16
 
 
 @dataclass
@@ -47,22 +61,47 @@ class AgentDeps:
     config: AgentConfig = field(default_factory=AgentConfig)
 
 
-def route(state: AgentState) -> str:
+def evidence_strength(paths: list[EvidencePath]) -> float:
+    top = sorted((p.score for p in paths), reverse=True)[:3]
+    return round(sum(top) / 3, 4)
+
+
+def blocking_conflicts(conflicts: list[Conflict], items: list[str]) -> list[Conflict]:
+    """Conflicts about a pair the user asked about; those cannot be answered."""
+    asked = set(items)
+    return [c for c in conflicts if set(c.pair) <= asked]
+
+
+def route(state: AgentState, config: AgentConfig) -> str:
+    if state.get("step_count", 0) >= config.max_steps:
+        return "refuse"
     if state.get("image_path") and "image_colours" not in state:
         return "vision"
     if state.get("graph_evidence") is None:
         return "graph_retriever"
-    if state.get("vector_evidence") is None:
+    weak = state.get("evidence_strength", 0.0) < config.min_strength
+    if state.get("vector_evidence") is None and (weak or not state.get("items")):
         return "vector_retriever"
+    if blocking_conflicts(state.get("conflicts", []), state.get("items", [])):
+        return "refuse"
     if not state.get("evidence"):
         return "refuse"
     if state.get("answer") is None:
         return "stylist"
-    if state.get("critic") is None:
+    critic = state.get("critic")
+    if critic is None:
         return "critic"
-    if state["critic"].verdict != "accept":
-        return "refuse"
-    return "finish"
+    if critic.verdict == "accept":
+        return "finish"
+    if critic.verdict == "revise":
+        return "stylist" if state.get("revisions", 0) < config.max_revisions else "refuse"
+    if critic.verdict == "more_evidence":
+        if not state.get("items") and not state.get("context"):
+            return "refuse"  # nothing to expand from: more hops cannot help
+        if state.get("evidence_retries", 0) < config.max_evidence_retries:
+            return "graph_retriever"
+        return "finish"
+    return "refuse"
 
 
 def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
@@ -77,19 +116,56 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             "graph_evidence": None,
             "vector_evidence": None,
             "evidence": [],
+            "evidence_strength": 0.0,
+            "conflicts": [],
             "answer": None,
             "critic": None,
+            "critic_verdict": None,
+            "hops": config.hops,
             "step_count": 0,
+            "evidence_retries": 0,
+            "revisions": 0,
             "status": "running",
             "trace": [f"intake: linked items={items} context={context}"],
         }
 
     def supervisor(state: AgentState) -> dict:
-        decision = route(state)
+        decision = route(state, config)
+        update: dict = {"next": decision, "step_count": state.get("step_count", 0) + 1}
+        verdict = state["critic"].verdict if state.get("critic") else None
+        note = ""
+        if decision == "graph_retriever" and verdict == "more_evidence":
+            update |= {
+                "hops": state["hops"] + 1,
+                "evidence_retries": state["evidence_retries"] + 1,
+                "graph_evidence": None,
+                "answer": None,
+                "critic": None,
+            }
+            note = f" (retry {update['evidence_retries']}, hops={update['hops']})"
+        elif decision == "stylist" and verdict == "revise":
+            update |= {"revisions": state["revisions"] + 1, "answer": None, "critic": None}
+            note = f" (revision {update['revisions']})"
+        update["trace"] = [
+            f"supervisor: next={decision}{note} "
+            f"[strength={state.get('evidence_strength', 0.0):.2f} "
+            f"conflicts={len(state.get('conflicts', []))} verdict={verdict} "
+            f"step={update['step_count']}]"
+        ]
+        return update
+
+    def with_evidence(paths: list[EvidencePath], items: list[str]) -> dict:
+        conflicts = find_conflicts(paths)
+        blocking = blocking_conflicts(conflicts, items)
+        if conflicts and not blocking:
+            # The user did not ask about these pairs: drop both sides instead of refusing.
+            dropped = {r for c in conflicts for r in (c.supporting, c.opposing)}
+            paths = [p for p in paths if p.rule_id not in dropped]
+            conflicts = []
         return {
-            "next": decision,
-            "step_count": state.get("step_count", 0) + 1,
-            "trace": [f"supervisor: next={decision}"],
+            "evidence": paths,
+            "evidence_strength": evidence_strength(paths),
+            "conflicts": conflicts,
         }
 
     def vision(state: AgentState) -> dict:
@@ -112,14 +188,22 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
         }
 
     def graph_retriever(state: AgentState) -> dict:
+        hops = state.get("hops", config.hops)
         paths = deps.graph_tool.query(
-            state.get("items", []), state.get("context", []), config.hops, config.top_k
+            state.get("items", []), state.get("context", []), hops, config.top_k
         )
-        return {
+        # On a retry the vector hits are kept and merged again with the wider graph search.
+        vector_hits = state.get("vector_evidence")
+        merged = paths if vector_hits is None else merge(paths, vector_hits, top_k=config.top_k)
+        update = with_evidence(merged, state.get("items", []))
+        update |= {
             "graph_evidence": paths,
-            "evidence": paths,
-            "trace": [f"graph_retriever: hops={config.hops} paths={[p.rule_id for p in paths]}"],
+            "trace": [
+                f"graph_retriever: hops={hops} paths={[p.rule_id for p in paths]} "
+                f"strength={update['evidence_strength']:.2f}"
+            ],
         }
+        return update
 
     def vector_retriever(state: AgentState) -> dict:
         query = " ".join([state["request"], *state.get("image_colours", [])])
@@ -128,27 +212,33 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             style_graph,
             state.get("context", []),
         )
-        evidence = merge(state.get("graph_evidence") or [], hits, top_k=config.top_k)
-        return {
+        merged = merge(state.get("graph_evidence") or [], hits, top_k=config.top_k)
+        update = with_evidence(merged, state.get("items", []))
+        update |= {
             "vector_evidence": hits,
-            "evidence": evidence,
-            "trace": [f"vector_retriever: hits={[p.rule_id for p in hits]}"],
+            "trace": [
+                f"vector_retriever: hits={[p.rule_id for p in hits]} "
+                f"strength={update['evidence_strength']:.2f}"
+            ],
         }
+        return update
 
     def stylist(state: AgentState) -> dict:
-        answer = deps.stylist.write(state["request"], state["evidence"])
+        feedback = state["critic"].feedback if state.get("revisions") else None
+        answer = deps.stylist.write(state["request"], state["evidence"], feedback)
         return {
             "answer": answer,
             "trace": [f"stylist ({answer.stylist}): {len(answer.suggestions)} suggestion(s)"],
         }
 
     def critic(state: AgentState) -> dict:
-        report = review(state)
+        report = review(state, config)
         return {
             "critic": report,
+            "critic_verdict": report.verdict,
             "trace": [
                 f"critic: verdict={report.verdict} "
-                f"supported_claim_rate={report.supported_claim_rate:.2f}"
+                f"supported_claim_rate={report.supported_claim_rate:.2f}; {report.feedback}"
             ],
         }
 
@@ -162,7 +252,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
     def refuse(state: AgentState) -> dict:
         return {
             "status": "refused",
-            "final": build_refusal_text(state, style_graph),
+            "final": build_refusal_text(state, style_graph, config),
             "trace": ["refuse: explained why no answer is given"],
         }
 
@@ -193,8 +283,8 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
     return builder.compile(checkpointer=checkpointer, store=store)
 
 
-def review(state: AgentState) -> CriticReport:
-    """Check that every suggestion cites at least one retrieved rule."""
+def review(state: AgentState, config: AgentConfig) -> CriticReport:
+    """Check citations first, then whether the evidence is strong enough."""
     answer = state["answer"]
     known = {path.rule_id for path in state.get("evidence", [])}
     unsupported = [
@@ -202,16 +292,28 @@ def review(state: AgentState) -> CriticReport:
     ]
     total = len(answer.suggestions)
     rate = (total - len(unsupported)) / total if total else 0.0
-    if total and not unsupported:
-        return CriticReport("accept", rate, [], "Every suggestion cites retrieved evidence.")
-    return CriticReport(
-        "reject", rate, unsupported, "Some suggestions cite rules that were not retrieved."
-    )
+    if not total or unsupported:
+        cited = sorted(known)
+        return CriticReport(
+            "revise",
+            rate,
+            unsupported,
+            f"{len(unsupported)} suggestion(s) cite no retrieved rule; cite only {cited}.",
+        )
+    strength = state.get("evidence_strength", 0.0)
+    if strength < config.min_strength:
+        return CriticReport(
+            "more_evidence",
+            rate,
+            [],
+            f"Evidence strength {strength:.2f} is below {config.min_strength:.2f}.",
+        )
+    return CriticReport("accept", rate, [], "Every suggestion cites retrieved evidence.")
 
 
 def run_agent(agent, request: str, *, image_path: str | None = None, user_id: str = "default",
               thread_id: str | None = None) -> AgentState:
-    config = {"configurable": {"thread_id": thread_id or user_id}, "recursion_limit": 50}
+    config = {"configurable": {"thread_id": thread_id or user_id}, "recursion_limit": 60}
     return agent.invoke(
         {"request": request, "image_path": image_path, "user_id": user_id}, config=config
     )

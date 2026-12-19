@@ -5,7 +5,7 @@ from __future__ import annotations
 import operator
 from typing import Annotated, TypedDict
 
-from src.knowledge_graph.retriever import EvidencePath
+from src.knowledge_graph.retriever import Conflict, EvidencePath
 from src.schemas import Answer, CriticReport
 
 
@@ -22,12 +22,18 @@ class AgentState(TypedDict, total=False):
     graph_evidence: list[EvidencePath] | None
     vector_evidence: list[EvidencePath] | None
     evidence: list[EvidencePath]
+    evidence_strength: float
+    conflicts: list[Conflict]
+    hops: int
 
     answer: Answer | None
     critic: CriticReport | None
+    critic_verdict: str | None
 
     next: str
     step_count: int
+    evidence_retries: int
+    revisions: int
     status: str
     final: str
     trace: Annotated[list[str], operator.add]

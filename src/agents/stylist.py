@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from src.knowledge_graph.retriever import EvidencePath
-from src.knowledge_graph.schema import split_node_id
+from src.knowledge_graph.schema import CONTEXT_TYPES, split_node_id
 from src.schemas import Answer, Suggestion
 
 MAX_SUGGESTIONS = 4
@@ -46,6 +46,8 @@ class TemplateStylist:
         subject, obj = label(path.subject), label(path.object)
         if path.relation == "COMPLEMENTS":
             text = f"Pair {subject} with {obj}. {path.text}"
+        elif path.relation == "CLASHES_WITH" and split_node_id(path.object)[0] in CONTEXT_TYPES:
+            text = f"Avoid {subject} for {obj}. {path.text}"
         elif path.relation == "CLASHES_WITH":
             text = f"Avoid {subject} with {obj}. {path.text}"
         else:
