@@ -55,3 +55,12 @@ def test_json_inside_prose_is_still_read_and_capped():
     rows = [{"text": f"tip {i}", "rule_ids": ["R01"]} for i in range(6)]
     answer = parse_answer("Here you go:\n" + reply(rows) + "\nEnjoy", "fake")
     assert len(answer.suggestions) == 4
+
+
+def test_ollama_stylist_caps_output_and_time():
+    from src.agents.stylist import MAX_OUTPUT_TOKENS, ollama_stylist
+
+    stylist = ollama_stylist("some-model")
+    assert stylist.name == "ollama:some-model"
+    assert stylist.llm.num_predict == MAX_OUTPUT_TOKENS
+    assert stylist.llm.format == "json"

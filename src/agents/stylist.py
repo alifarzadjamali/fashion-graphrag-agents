@@ -112,10 +112,21 @@ class LLMStylist:
 
 
 DEFAULT_OLLAMA_MODEL = "llama3.1:8b-instruct-q8_0"
+MAX_OUTPUT_TOKENS = 600
+REQUEST_TIMEOUT_SECONDS = 120
 
 
 def ollama_stylist(model: str = DEFAULT_OLLAMA_MODEL, base_url: str | None = None) -> LLMStylist:
     from langchain_ollama import ChatOllama
 
-    llm = ChatOllama(model=model, base_url=base_url, temperature=0, format="json")
+    # JSON mode can pad its output with whitespace until the token limit, so cap the
+    # tokens and the request time.
+    llm = ChatOllama(
+        model=model,
+        base_url=base_url,
+        temperature=0,
+        format="json",
+        num_predict=MAX_OUTPUT_TOKENS,
+        client_kwargs={"timeout": REQUEST_TIMEOUT_SECONDS},
+    )
     return LLMStylist(llm, f"ollama:{model}")

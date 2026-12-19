@@ -133,7 +133,10 @@ def evaluate_agent(style_graph: StyleGraph, cases: list[dict], stylist, embedder
         started = time.perf_counter()
         for case in cases:
             gold = gold_rules(case, style_graph)
-            state = run_agent(agent, case["request"], thread_id=f"{mode}-{case['id']}")
+            try:
+                state = run_agent(agent, case["request"], thread_id=f"{mode}-{case['id']}")
+            except Exception as error:  # a failed model call counts as no answer
+                state = {"status": f"error: {type(error).__name__}"}
             usable = {p.rule_id: p for p in state.get("usable_evidence", [])}
             # Score the stylist's last draft, before the finish step removed anything.
             draft = state.get("draft_answer") or state.get("answer")

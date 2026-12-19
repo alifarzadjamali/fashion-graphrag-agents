@@ -7,6 +7,7 @@ from pathlib import Path
 
 from src.agents.factory import create_agent
 from src.agents.memory import open_store
+from src.agents.stylist import DEFAULT_OLLAMA_MODEL, TemplateStylist, ollama_stylist
 from src.agents.supervisor import run_agent
 from src.config import DEFAULT_IMAGE_PATH, DEFAULT_MEMORY_PATH, DEFAULT_REQUEST
 
@@ -23,6 +24,13 @@ def parse_args() -> argparse.Namespace:
         default="mcp",
         help="How the graph retriever reaches the graph (default: MCP, in-process server).",
     )
+    parser.add_argument(
+        "--stylist",
+        choices=["template", "ollama"],
+        default="template",
+        help="template: deterministic sentences; ollama: local LLM that cites rule ids.",
+    )
+    parser.add_argument("--model", default=DEFAULT_OLLAMA_MODEL, help="Ollama model name.")
     parser.add_argument("--user", default="default", help="User id for long-term preferences.")
     parser.add_argument(
         "--memory", type=Path, default=DEFAULT_MEMORY_PATH, help="SQLite file for preferences."
@@ -33,8 +41,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    stylist = ollama_stylist(args.model) if args.stylist == "ollama" else TemplateStylist()
     agent = create_agent(
-        embedder=args.embedder, graph_tool=args.graph_tool, store=open_store(args.memory)
+        embedder=args.embedder,
+        graph_tool=args.graph_tool,
+        stylist=stylist,
+        store=open_store(args.memory),
     )
     image_path = None if args.no_image else str(args.image)
     state = run_agent(agent, args.request, image_path=image_path, user_id=args.user)
