@@ -1,36 +1,36 @@
-"""Command-line entry point for the fashion-agentic-assistant lesson."""
+"""Command-line entry point."""
+
+from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-from src.agents.orchestrator import Orchestrator
+from src.agents.factory import create_agent
+from src.agents.supervisor import run_agent
 from src.config import DEFAULT_IMAGE_PATH, DEFAULT_REQUEST
-from src.generation.response_builder import ResponseBuilder
-from src.utils.image_io import load_image
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the agentic fashion lesson.")
-    parser.add_argument("--image", type=Path, default=DEFAULT_IMAGE_PATH)
+    parser = argparse.ArgumentParser(description="Ask the fashion graph agents for advice.")
     parser.add_argument("--request", default=DEFAULT_REQUEST)
-    parser.add_argument(
-        "--show-trace", action="store_true", help="Print each agent decision."
-    )
+    parser.add_argument("--image", type=Path, default=DEFAULT_IMAGE_PATH)
+    parser.add_argument("--no-image", action="store_true", help="Answer from text only.")
+    parser.add_argument("--embedder", choices=["hf", "hashing"], default="hf")
+    parser.add_argument("--show-trace", action="store_true", help="Print each agent decision.")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    image = load_image(str(args.image))
-    state = Orchestrator().run(image, args.request, image_path=str(args.image))
+    agent = create_agent(embedder=args.embedder)
+    image_path = None if args.no_image else str(args.image)
+    state = run_agent(agent, args.request, image_path=image_path)
 
-    print("Fashion Agentic Assistant\n")
-    print(ResponseBuilder().build(state))
-
+    print(state["final"])
     if args.show_trace:
-        print("\nWorkflow trace")
+        print("\nTrace")
         for index, event in enumerate(state["trace"], start=1):
-            print(f"{index}. {event}")
+            print(f"{index:2}. {event}")
 
 
 if __name__ == "__main__":

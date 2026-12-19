@@ -1,10 +1,6 @@
-"""Small typed records passed between the workflow's agents.
+"""Typed records passed between the agents."""
 
-Keeping these records explicit is deliberate: learners can see exactly what each
-agent receives and returns without needing to infer a hidden prompt or memory.
-"""
-
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 
 @dataclass(frozen=True)
@@ -20,24 +16,29 @@ class VisualAnalysis:
 
 
 @dataclass(frozen=True)
-class KnowledgeAnalysis:
-    base_color: str
-    matches: list[str]
-    style: str
-    used_rules: bool
-    retrieval_confidence: float
-    evidence: str
+class Suggestion:
+    """One styling claim and the rule ids it relies on."""
+
+    text: str
+    rule_ids: list[str]
+
+
+@dataclass(frozen=True)
+class Answer:
+    summary: str
+    suggestions: list[Suggestion]
+    stylist: str
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
 
 
 @dataclass(frozen=True)
-class CriticAssessment:
-    completeness_score: float
-    grounding_score: float
-    needs_revision: bool
-    feedback: str
+class CriticReport:
+    verdict: str
+    supported_claim_rate: float
+    unsupported: list[str] = field(default_factory=list)
+    feedback: str = ""
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

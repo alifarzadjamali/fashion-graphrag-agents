@@ -1,27 +1,33 @@
-"""Turn the workflow state into a concise, evidence-labelled answer."""
+"""Turn the final agent state into text that shows its evidence."""
 
-from src.agents.orchestrator import WorkflowState
-from src.schemas import CriticAssessment, KnowledgeAnalysis, VisualAnalysis
+from __future__ import annotations
+
+from src.knowledge_graph.builder import StyleGraph
 
 
-class ResponseBuilder:
-    def build(self, state: WorkflowState) -> str:
-        visual: VisualAnalysis = state["visual_output"]
-        knowledge: KnowledgeAnalysis = state["knowledge_output"]
-        critic: CriticAssessment = state["critic_output"]
+def build_answer_text(state, style_graph: StyleGraph) -> str:
+    answer = state["answer"]
+    lines = [answer.summary, ""]
+    for index, suggestion in enumerate(answer.suggestions, start=1):
+        cited = ", ".join(suggestion.rule_ids)
+        lines.append(f"{index}. {suggestion.text} [{cited}]")
+    cited_ids = sorted({r for s in answer.suggestions for r in s.rule_ids})
+    if cited_ids:
+        lines += ["", "Evidence:"]
+        for rule_id in cited_ids:
+            rule = style_graph.rules[rule_id]
+            source = style_graph.sources[rule.source].title
+            lines.append(f"  {rule_id}: {rule.text} (source: {source})")
+    return "\n".join(lines)
 
-        lines = [
-            f"Detected main colour: {knowledge.base_color.title()}.",
-            f"Palette measured from the image: {', '.join(visual.palette)}.",
-            f"Suggested pairings: {', '.join(knowledge.matches)}.",
-            f"Style note: {knowledge.style}",
-            f"Evidence: {knowledge.evidence}.",
-            (
-                "Critic check: "
-                f"grounding={critic.grounding_score:.2f}, "
-                f"completeness={critic.completeness_score:.2f}."
-            ),
-        ]
-        if visual.caption:
-            lines.append(f"Optional image caption: {visual.caption}")
-        return "\n".join(lines)
+
+def build_refusal_text(state, style_graph: StyleGraph) -> str:
+    if not state.get("evidence"):
+        return (
+            "No styling rule in the graph matches this request, so no suggestion is given. "
+            "Name a colour, garment, pattern, occasion or season."
+        )
+    critic = state.get("critic")
+    if critic is not None and critic.verdict != "accept":
+        return "The draft answer cited rules that were not retrieved, so it was withheld."
+    return "No answer could be grounded in the styling graph."

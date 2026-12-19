@@ -1,27 +1,20 @@
-from src.generation.response_builder import ResponseBuilder
-from src.schemas import CriticAssessment, KnowledgeAnalysis, VisualAnalysis
+from src.generation.response_builder import build_answer_text, build_refusal_text
+from src.knowledge_graph.builder import build_graph
+from src.schemas import Answer, Suggestion
 
 
-def test_response_builder_labels_the_evidence():
-    state = {
-        "visual_output": VisualAnalysis(
-            palette=["#1f3a5f"],
-            color_confidence=0.8,
-            image_quality=1.0,
-            needs_caption=False,
-        ),
-        "knowledge_output": KnowledgeAnalysis(
-            base_color="blue",
-            matches=["white", "grey"],
-            style="Blue works well with neutral colours.",
-            used_rules=True,
-            retrieval_confidence=1.0,
-            evidence="Bundled fashion_rules.json",
-        ),
-        "critic_output": CriticAssessment(1.0, 1.0, False, "Enough evidence."),
-    }
+def test_answer_lists_citations_and_sources():
+    style_graph = build_graph()
+    state = {"answer": Answer("1 suggestion.", [Suggestion("Pair navy with white.", ["R01"])],
+                              "template")}
 
-    response = ResponseBuilder().build(state)
+    text = build_answer_text(state, style_graph)
 
-    assert "Blue" in response
-    assert "Evidence: Bundled fashion_rules.json." in response
+    assert "1. Pair navy with white. [R01]" in text
+    assert "R01: Navy and white" in text
+    assert "Itten" in text
+
+
+def test_refusal_without_evidence_asks_for_entities():
+    text = build_refusal_text({"evidence": []}, build_graph())
+    assert "No styling rule" in text
