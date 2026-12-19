@@ -8,3 +8,4 @@ DEFAULT_RULES_PATH = DATA_DIR / "fashion_rules.json"
 DEFAULT_IMAGE_PATH = DATA_DIR / "sample_images" / "test.jpg"
 DEFAULT_REQUEST = "I want a smart casual outfit."
 DEFAULT_MAX_REVISIONS = 1
+DEFAULT_GRAPH_PATH = DATA_DIR / "style_graph.json"
