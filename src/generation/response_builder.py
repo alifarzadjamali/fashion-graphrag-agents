@@ -18,6 +18,14 @@ def build_answer_text(state, style_graph: StyleGraph) -> str:
             rule = style_graph.rules[rule_id]
             source = style_graph.sources[rule.source].title
             lines.append(f"  {rule_id}: {rule.text} (source: {source})")
+    left_out = state.get("left_out") or []
+    if left_out:
+        avoided = ", ".join(
+            name.split(":", 1)[1].replace("_", " ")
+            for name in state.get("preferences", {}).get("avoid", [])
+        )
+        ids = ", ".join(p.rule_id for p in left_out)
+        lines += ["", f"Left out because you avoid {avoided}: {ids}."]
     caveat = build_answer_caveat(state, None)
     if caveat:
         lines += ["", caveat]

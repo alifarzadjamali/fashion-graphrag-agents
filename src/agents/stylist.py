@@ -51,5 +51,5 @@ class TemplateStylist:
         elif path.relation == "CLASHES_WITH":
             text = f"Avoid {subject} with {obj}. {path.text}"
         else:
-            text = f"{subject.capitalize()} suits {obj}. {path.text}"
+            text = f"{subject.capitalize()}: suited to {obj}. {path.text}"
         return Suggestion(text=text, rule_ids=[path.rule_id])

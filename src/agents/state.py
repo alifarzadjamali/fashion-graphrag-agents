@@ -18,6 +18,8 @@ class AgentState(TypedDict, total=False):
     context: list[str]
     image_colours: list[str]
     caption: str | None
+    new_preferences: dict[str, list[str]]
+    preferences: dict[str, list[str]]
 
     graph_evidence: list[EvidencePath] | None
     vector_evidence: list[EvidencePath] | None
@@ -26,6 +28,8 @@ class AgentState(TypedDict, total=False):
     conflicts: list[Conflict]
     hops: int
 
+    usable_evidence: list[EvidencePath]
+    left_out: list[EvidencePath]
     answer: Answer | None
     critic: CriticReport | None
     critic_verdict: str | None

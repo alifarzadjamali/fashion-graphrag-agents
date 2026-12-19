@@ -108,7 +108,7 @@ def test_image_request_adds_measured_colours(deps):
 
     assert state["image_colours"]
     assert set(state["image_colours"]) <= set(state["items"])
-    assert state["trace"][2].startswith("vision:")
+    assert any(event.startswith("vision:") for event in state["trace"])
 
 
 def test_request_colours_take_precedence_over_image_colours(deps):

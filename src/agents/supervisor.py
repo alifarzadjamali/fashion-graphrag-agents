@@ -4,7 +4,7 @@ Every worker returns to the supervisor. The supervisor reads the decision
 variables in the state and picks the next worker with ``route``, a plain
 function, so each routing decision can be tested without running the workers.
 
-    START -> intake -> supervisor -> {vision, graph_retriever, vector_retriever,
+    START -> intake -> remember -> supervisor -> {vision, graph_retriever, vector_retriever,
                                       stylist, critic, finish, refuse}
     every worker -> supervisor;  finish, refuse -> END
 
@@ -23,7 +23,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.store.base import BaseStore
 
+from src.agents.memory import (
+    Preferences,
+    apply_preferences,
+    load_preferences,
+    parse_preferences,
+    save_preferences,
+)
 from src.agents.state import AgentState
 from src.agents.stylist import Stylist
 from src.agents.tools import GraphTool
@@ -109,8 +117,10 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
     config = deps.config
 
     def intake(state: AgentState) -> dict:
-        items, context = split_context(link_entities(state["request"], style_graph))
+        stated, remaining = parse_preferences(state["request"], style_graph)
+        items, context = split_context(link_entities(remaining, style_graph))
         return {
+            "new_preferences": stated.to_dict(),
             "items": items,
             "context": context,
             "graph_evidence": None,
@@ -127,6 +137,19 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             "revisions": 0,
             "status": "running",
             "trace": [f"intake: linked items={items} context={context}"],
+        }
+
+    def remember(state: AgentState, *, store: BaseStore) -> dict:
+        user_id = state.get("user_id", "default")
+        stored = load_preferences(store, user_id)
+        stated = Preferences(**state["new_preferences"])
+        preferences = stored.merge(stated)
+        if stated:
+            save_preferences(store, user_id, preferences)
+        note = "saved" if stated and store is not None else "loaded"
+        return {
+            "preferences": preferences.to_dict(),
+            "trace": [f"memory: {note} preferences {preferences.to_dict()} for {user_id}"],
         }
 
     def supervisor(state: AgentState) -> dict:
@@ -225,10 +248,17 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
 
     def stylist(state: AgentState) -> dict:
         feedback = state["critic"].feedback if state.get("revisions") else None
-        answer = deps.stylist.write(state["request"], state["evidence"], feedback)
+        preferences = Preferences(**state.get("preferences", {}))
+        usable, left_out = apply_preferences(state["evidence"], preferences)
+        answer = deps.stylist.write(state["request"], usable, feedback)
+        note = f"; left out {[p.rule_id for p in left_out]} (preferences)" if left_out else ""
         return {
             "answer": answer,
-            "trace": [f"stylist ({answer.stylist}): {len(answer.suggestions)} suggestion(s)"],
+            "usable_evidence": usable,
+            "left_out": left_out,
+            "trace": [
+                f"stylist ({answer.stylist}): {len(answer.suggestions)} suggestion(s){note}"
+            ],
         }
 
     def critic(state: AgentState) -> dict:
@@ -270,7 +300,9 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
     }.items():
         builder.add_node(name, node)
     builder.add_edge(START, "intake")
-    builder.add_edge("intake", "supervisor")
+    builder.add_node("remember", remember)
+    builder.add_edge("intake", "remember")
+    builder.add_edge("remember", "supervisor")
     builder.add_conditional_edges(
         "supervisor",
         lambda state: state["next"],
@@ -286,7 +318,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
 def review(state: AgentState, config: AgentConfig) -> CriticReport:
     """Check citations first, then whether the evidence is strong enough."""
     answer = state["answer"]
-    known = {path.rule_id for path in state.get("evidence", [])}
+    known = {path.rule_id for path in state.get("usable_evidence", state.get("evidence", []))}
     unsupported = [
         s.text for s in answer.suggestions if not s.rule_ids or not set(s.rule_ids) <= known
     ]
