@@ -4,7 +4,7 @@ from src.schemas import VisualAnalysis
 
 def test_knowledge_agent_retrieves_a_local_rule_for_a_complex_request():
     visual = VisualAnalysis(
-        palette=["#1f3a5f"],
+        palette=["#2d5b9b"],
         color_confidence=0.8,
         image_quality=1.0,
         needs_caption=False,
