@@ -47,5 +47,5 @@ class HuggingFaceEmbedder:
         self.dimension = int(self._model.get_embedding_dimension())
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        vectors = self._model.encode(texts, normalize_embeddings=True)
+        vectors = self._model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
         return [vector.tolist() for vector in vectors]

@@ -1,0 +1,1490 @@
+{
+  "meta": {
+    "date": "2026-12-19",
+    "cases": 30,
+    "rules": 52,
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "python": "3.12.13"
+  },
+  "k": 5,
+  "summary": {
+    "graph": {
+      "precision_at_k": 0.737,
+      "recall_at_k": 0.832,
+      "violated_rate": 0.078,
+      "empty_results": 1
+    },
+    "vector": {
+      "precision_at_k": 0.407,
+      "recall_at_k": 0.621,
+      "violated_rate": 0.207,
+      "empty_results": 0
+    },
+    "hybrid": {
+      "precision_at_k": 0.493,
+      "recall_at_k": 0.734,
+      "violated_rate": 0.107,
+      "empty_results": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "linked": [
+        "Colour:navy",
+        "Garment:blazer",
+        "Garment:chinos",
+        "Occasion:smart_casual"
+      ],
+      "gold": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R11",
+        "R20",
+        "R33",
+        "R34",
+        "R35",
+        "R39"
+      ],
+      "graph": {
+        "retrieved": [
+          "R33",
+          "R34",
+          "R01",
+          "R11",
+          "R35"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R34",
+          "R33",
+          "R35",
+          "R39",
+          "R38"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R34",
+          "R33",
+          "R35",
+          "R39",
+          "R05"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C02",
+      "linked": [
+        "Colour:light_blue",
+        "Colour:grey",
+        "Garment:suit",
+        "Occasion:business",
+        "Occasion:interview"
+      ],
+      "gold": [
+        "R08",
+        "R09",
+        "R19",
+        "R31",
+        "R32",
+        "R38"
+      ],
+      "graph": {
+        "retrieved": [
+          "R09",
+          "R32",
+          "R26",
+          "R02",
+          "R25"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 2
+      },
+      "vector": {
+        "retrieved": [
+          "R09",
+          "R26",
+          "R25",
+          "R31",
+          "R32"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R09",
+          "R26",
+          "R32",
+          "R25",
+          "R02"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 2
+      }
+    },
+    {
+      "id": "C03",
+      "linked": [
+        "Colour:navy",
+        "Colour:black",
+        "Occasion:business"
+      ],
+      "gold": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R11",
+        "R13",
+        "R20"
+      ],
+      "graph": {
+        "retrieved": [
+          "R04",
+          "R01",
+          "R06",
+          "R02",
+          "R41"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R02",
+          "R05",
+          "R04",
+          "R25",
+          "R01"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R04",
+          "R02",
+          "R01",
+          "R06",
+          "R11"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C04",
+      "linked": [
+        "Colour:olive",
+        "Garment:trousers",
+        "Occasion:casual"
+      ],
+      "gold": [
+        "R15",
+        "R16"
+      ],
+      "graph": {
+        "retrieved": [
+          "R15",
+          "R16"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R15",
+          "R44",
+          "R40",
+          "R16",
+          "R30"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R15",
+          "R16",
+          "R44",
+          "R40",
+          "R30"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C05",
+      "linked": [
+        "Occasion:wedding_guest",
+        "Season:summer"
+      ],
+      "gold": [
+        "R28",
+        "R29",
+        "R31",
+        "R40",
+        "R45"
+      ],
+      "graph": {
+        "retrieved": [
+          "R28",
+          "R40",
+          "R45",
+          "R31",
+          "R29"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R08",
+          "R10",
+          "R31",
+          "R22",
+          "R29"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R31",
+          "R29",
+          "R10",
+          "R20",
+          "R28"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C06",
+      "linked": [
+        "Garment:jeans",
+        "Occasion:business"
+      ],
+      "gold": [
+        "R36",
+        "R44"
+      ],
+      "graph": {
+        "retrieved": [
+          "R36",
+          "R41",
+          "R26",
+          "R51",
+          "R44"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R36",
+          "R41",
+          "R35",
+          "R44",
+          "R09"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R36",
+          "R41",
+          "R51",
+          "R44",
+          "R26"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C07",
+      "linked": [
+        "Colour:burgundy",
+        "Garment:knitwear",
+        "Season:winter"
+      ],
+      "gold": [
+        "R08",
+        "R42"
+      ],
+      "graph": {
+        "retrieved": [
+          "R42",
+          "R43",
+          "R08",
+          "R50"
+        ],
+        "precision": 0.5,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R30",
+          "R08",
+          "R50",
+          "R42",
+          "R31"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R42",
+          "R08",
+          "R50",
+          "R43",
+          "R44"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C08",
+      "linked": [
+        "Pattern:stripes",
+        "Pattern:check",
+        "Garment:blazer",
+        "Occasion:business"
+      ],
+      "gold": [
+        "R46",
+        "R47",
+        "R48",
+        "R51",
+        "R52"
+      ],
+      "graph": {
+        "retrieved": [
+          "R51",
+          "R47",
+          "R41",
+          "R46",
+          "R26"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R47",
+          "R35",
+          "R33",
+          "R52",
+          "R51"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R51",
+          "R47",
+          "R52",
+          "R46",
+          "R36"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C09",
+      "linked": [
+        "Garment:suit"
+      ],
+      "gold": [
+        "R32",
+        "R38"
+      ],
+      "graph": {
+        "retrieved": [
+          "R38",
+          "R32"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R38",
+          "R32",
+          "R27",
+          "R40",
+          "R44"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R38",
+          "R32",
+          "R27",
+          "R40",
+          "R44"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C10",
+      "linked": [
+        "Colour:red",
+        "Garment:dress",
+        "Occasion:evening"
+      ],
+      "gold": [
+        "R07",
+        "R24"
+      ],
+      "graph": {
+        "retrieved": [
+          "R27",
+          "R07",
+          "R24"
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R45",
+          "R13",
+          "R30",
+          "R15",
+          "R29"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 3
+      },
+      "hybrid": {
+        "retrieved": [
+          "R27",
+          "R07",
+          "R13",
+          "R30",
+          "R11"
+        ],
+        "precision": 0.2,
+        "recall": 0.5,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C11",
+      "linked": [
+        "Colour:blue",
+        "Garment:blazer"
+      ],
+      "gold": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R09",
+        "R11",
+        "R20",
+        "R31"
+      ],
+      "graph": {
+        "retrieved": [
+          "R12",
+          "R33",
+          "R34",
+          "R35",
+          "R22"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 4
+      },
+      "vector": {
+        "retrieved": [
+          "R31",
+          "R09",
+          "R27",
+          "R23",
+          "R05"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 3
+      },
+      "hybrid": {
+        "retrieved": [
+          "R31",
+          "R09",
+          "R27",
+          "R23",
+          "R12"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 2
+      }
+    },
+    {
+      "id": "C12",
+      "linked": [],
+      "gold": [
+        "R42",
+        "R43",
+        "R50"
+      ],
+      "graph": {
+        "retrieved": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R43",
+          "R50",
+          "R42",
+          "R31",
+          "R40"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R43",
+          "R50",
+          "R42",
+          "R31",
+          "R40"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 2
+      }
+    },
+    {
+      "id": "C13",
+      "linked": [
+        "Garment:sneakers",
+        "Occasion:interview"
+      ],
+      "gold": [
+        "R37"
+      ],
+      "graph": {
+        "retrieved": [
+          "R37",
+          "R25",
+          "R32"
+        ],
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R37",
+          "R25",
+          "R38",
+          "R32",
+          "R09"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R37",
+          "R25",
+          "R32",
+          "R38",
+          "R09"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C14",
+      "linked": [
+        "Colour:camel",
+        "Garment:coat"
+      ],
+      "gold": [
+        "R03",
+        "R43"
+      ],
+      "graph": {
+        "retrieved": [
+          "R03",
+          "R43"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R15",
+          "R11",
+          "R22",
+          "R27",
+          "R05"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R15",
+          "R11",
+          "R22",
+          "R27",
+          "R05"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C15",
+      "linked": [
+        "Pattern:floral",
+        "Garment:skirt"
+      ],
+      "gold": [
+        "R48",
+        "R49"
+      ],
+      "graph": {
+        "retrieved": [
+          "R48",
+          "R49"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R49",
+          "R29",
+          "R45",
+          "R15",
+          "R48"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R49",
+          "R48",
+          "R29",
+          "R45",
+          "R15"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C16",
+      "linked": [
+        "Colour:pink"
+      ],
+      "gold": [
+        "R18",
+        "R19",
+        "R29"
+      ],
+      "graph": {
+        "retrieved": [
+          "R19",
+          "R29",
+          "R18"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R19",
+          "R18",
+          "R12",
+          "R24",
+          "R11"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R19",
+          "R18",
+          "R29",
+          "R12",
+          "R24"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C17",
+      "linked": [
+        "Colour:brown",
+        "Colour:black",
+        "Garment:suit"
+      ],
+      "gold": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R12",
+        "R13",
+        "R14",
+        "R17",
+        "R27",
+        "R32",
+        "R38"
+      ],
+      "graph": {
+        "retrieved": [
+          "R13",
+          "R06",
+          "R38",
+          "R12",
+          "R04"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R13",
+          "R38",
+          "R14",
+          "R27",
+          "R37"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R13",
+          "R38",
+          "R14",
+          "R04",
+          "R27"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C18",
+      "linked": [
+        "Colour:yellow",
+        "Colour:orange"
+      ],
+      "gold": [
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "graph": {
+        "retrieved": [
+          "R21",
+          "R20",
+          "R22"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R17",
+          "R11",
+          "R28",
+          "R10",
+          "R08"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R22",
+          "R17",
+          "R11",
+          "R28",
+          "R10"
+        ],
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "violated": 1
+      }
+    },
+    {
+      "id": "C19",
+      "linked": [
+        "Colour:purple",
+        "Colour:grey",
+        "Garment:skirt"
+      ],
+      "gold": [
+        "R08",
+        "R19",
+        "R23",
+        "R24"
+      ],
+      "graph": {
+        "retrieved": [
+          "R23",
+          "R19",
+          "R02",
+          "R09",
+          "R24"
+        ],
+        "precision": 0.6,
+        "recall": 0.75,
+        "violated": 2
+      },
+      "vector": {
+        "retrieved": [
+          "R35",
+          "R45",
+          "R30",
+          "R13",
+          "R36"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 3
+      },
+      "hybrid": {
+        "retrieved": [
+          "R09",
+          "R35",
+          "R45",
+          "R30",
+          "R13"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 3
+      }
+    },
+    {
+      "id": "C20",
+      "linked": [
+        "Garment:shorts",
+        "Occasion:business",
+        "Season:summer"
+      ],
+      "gold": [
+        "R40",
+        "R41"
+      ],
+      "graph": {
+        "retrieved": [
+          "R41",
+          "R40",
+          "R26",
+          "R31",
+          "R51"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R40",
+          "R41",
+          "R31",
+          "R36",
+          "R35"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R40",
+          "R41",
+          "R31",
+          "R36",
+          "R26"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C21",
+      "linked": [
+        "Colour:green",
+        "Colour:brown"
+      ],
+      "gold": [
+        "R12",
+        "R13",
+        "R14",
+        "R17"
+      ],
+      "graph": {
+        "retrieved": [
+          "R17",
+          "R12",
+          "R13",
+          "R14"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R17",
+          "R13",
+          "R30",
+          "R31",
+          "R08"
+        ],
+        "precision": 0.4,
+        "recall": 0.5,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R17",
+          "R12",
+          "R13",
+          "R14",
+          "R30"
+        ],
+        "precision": 0.8,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C22",
+      "linked": [
+        "Colour:white",
+        "Occasion:wedding_guest"
+      ],
+      "gold": [
+        "R01",
+        "R06",
+        "R10",
+        "R16",
+        "R28"
+      ],
+      "graph": {
+        "retrieved": [
+          "R28",
+          "R01",
+          "R06",
+          "R45",
+          "R16"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R28",
+          "R45",
+          "R10",
+          "R13",
+          "R04"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R28",
+          "R45",
+          "R29",
+          "R10",
+          "R01"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C23",
+      "linked": [
+        "Pattern:houndstooth",
+        "Garment:coat"
+      ],
+      "gold": [
+        "R43",
+        "R50"
+      ],
+      "graph": {
+        "retrieved": [
+          "R43",
+          "R50"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R50",
+          "R43",
+          "R08",
+          "R30",
+          "R49"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R50",
+          "R43",
+          "R08",
+          "R30",
+          "R49"
+        ],
+        "precision": 0.4,
+        "recall": 1.0,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C24",
+      "linked": [
+        "Garment:boots",
+        "Garment:jeans"
+      ],
+      "gold": [
+        "R35",
+        "R36",
+        "R44"
+      ],
+      "graph": {
+        "retrieved": [
+          "R44",
+          "R35",
+          "R36"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R44",
+          "R35",
+          "R42",
+          "R30",
+          "R08"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R44",
+          "R35",
+          "R36",
+          "R42",
+          "R30"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 1
+      }
+    },
+    {
+      "id": "C25",
+      "linked": [
+        "Colour:navy",
+        "Colour:black",
+        "Occasion:evening",
+        "Occasion:business"
+      ],
+      "gold": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R11",
+        "R13",
+        "R20",
+        "R27"
+      ],
+      "graph": {
+        "retrieved": [
+          "R27",
+          "R04",
+          "R05",
+          "R01",
+          "R06"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R05",
+          "R04",
+          "R27",
+          "R01",
+          "R20"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R27",
+          "R05",
+          "R04",
+          "R01",
+          "R02"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 1
+      }
+    },
+    {
+      "id": "C26",
+      "linked": [
+        "Colour:yellow",
+        "Colour:navy",
+        "Season:spring"
+      ],
+      "gold": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R11",
+        "R20",
+        "R21",
+        "R25"
+      ],
+      "graph": {
+        "retrieved": [
+          "R20",
+          "R01",
+          "R11",
+          "R49",
+          "R04"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R31",
+          "R23",
+          "R22",
+          "R20",
+          "R21"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R20",
+          "R49",
+          "R21",
+          "R23",
+          "R22"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C27",
+      "linked": [
+        "Pattern:stripes",
+        "Garment:suit"
+      ],
+      "gold": [
+        "R32",
+        "R38",
+        "R46",
+        "R47",
+        "R51"
+      ],
+      "graph": {
+        "retrieved": [
+          "R38",
+          "R46",
+          "R32",
+          "R51",
+          "R47"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R51",
+          "R49",
+          "R38",
+          "R04",
+          "R29"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 0
+      },
+      "hybrid": {
+        "retrieved": [
+          "R38",
+          "R51",
+          "R47",
+          "R49",
+          "R04"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C28",
+      "linked": [
+        "Colour:white",
+        "Garment:chinos",
+        "Garment:loafers",
+        "Season:summer",
+        "Occasion:smart_casual"
+      ],
+      "gold": [
+        "R01",
+        "R06",
+        "R10",
+        "R16",
+        "R34",
+        "R39"
+      ],
+      "graph": {
+        "retrieved": [
+          "R39",
+          "R01",
+          "R06",
+          "R33",
+          "R10"
+        ],
+        "precision": 0.8,
+        "recall": 0.8,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R39",
+          "R34",
+          "R29",
+          "R40",
+          "R49"
+        ],
+        "precision": 0.4,
+        "recall": 0.4,
+        "violated": 1
+      },
+      "hybrid": {
+        "retrieved": [
+          "R39",
+          "R34",
+          "R40",
+          "R31",
+          "R10"
+        ],
+        "precision": 0.6,
+        "recall": 0.6,
+        "violated": 0
+      }
+    },
+    {
+      "id": "C29",
+      "linked": [
+        "Colour:green",
+        "Occasion:business"
+      ],
+      "gold": [],
+      "graph": {
+        "retrieved": [
+          "R41",
+          "R26",
+          "R51",
+          "R36",
+          "R17"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 1
+      },
+      "vector": {
+        "retrieved": [
+          "R08",
+          "R31",
+          "R23",
+          "R17",
+          "R24"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R17",
+          "R08",
+          "R31",
+          "R24",
+          "R50"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "violated": 2
+      }
+    },
+    {
+      "id": "C30",
+      "linked": [
+        "Colour:beige",
+        "Garment:trousers"
+      ],
+      "gold": [
+        "R10",
+        "R11",
+        "R15"
+      ],
+      "graph": {
+        "retrieved": [
+          "R11",
+          "R10",
+          "R15"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "violated": 0
+      },
+      "vector": {
+        "retrieved": [
+          "R10",
+          "R08",
+          "R15",
+          "R11",
+          "R30"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 2
+      },
+      "hybrid": {
+        "retrieved": [
+          "R11",
+          "R10",
+          "R15",
+          "R08",
+          "R30"
+        ],
+        "precision": 0.6,
+        "recall": 1.0,
+        "violated": 2
+      }
+    }
+  ]
+}

@@ -58,6 +58,9 @@ class AgentConfig:
     max_evidence_retries: int = 2
     max_revisions: int = 1
     max_steps: int = 16
+    # adaptive: the supervisor calls the vector retriever only when graph evidence is weak.
+    # graph / vector / hybrid: fixed retrieval, used to compare the retrievers.
+    retrieval: str = "adaptive"
 
 
 @dataclass
@@ -89,7 +92,13 @@ def route(state: AgentState, config: AgentConfig) -> str:
     if state.get("graph_evidence") is None:
         return "graph_retriever"
     weak = state.get("evidence_strength", 0.0) < config.min_strength
-    if state.get("vector_evidence") is None and (weak or not state.get("items")):
+    wants_vector = {
+        "adaptive": weak or not state.get("items"),
+        "graph": False,
+        "vector": True,
+        "hybrid": True,
+    }[config.retrieval]
+    if state.get("vector_evidence") is None and wants_vector:
         return "vector_retriever"
     if blocking_conflicts(state.get("conflicts", []), state.get("items", [])):
         return "refuse"
@@ -110,6 +119,8 @@ def route(state: AgentState, config: AgentConfig) -> str:
     if critic.verdict == "more_evidence":
         if not state.get("items") and not state.get("context"):
             return "refuse"  # nothing to expand from: more hops cannot help
+        if config.retrieval == "vector":
+            return "finish"  # no graph to widen
         if state.get("evidence_retries", 0) < config.max_evidence_retries:
             return "graph_retriever"
         return "finish"
@@ -127,7 +138,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             "new_preferences": stated.to_dict(),
             "items": items,
             "context": context,
-            "graph_evidence": None,
+            "graph_evidence": [] if config.retrieval == "vector" else None,
             "vector_evidence": None,
             "evidence": [],
             "evidence_strength": 0.0,
@@ -240,11 +251,9 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
 
     def vector_retriever(state: AgentState) -> dict:
         query = " ".join([state["request"], *state.get("image_colours", [])])
-        hits = filter_by_context(
-            deps.vector_index.retrieve(query, top_k=config.top_k),
-            style_graph,
-            state.get("context", []),
-        )
+        hits = deps.vector_index.retrieve(query, top_k=config.top_k)
+        if config.retrieval != "vector":
+            hits = filter_by_context(hits, style_graph, state.get("context", []))
         merged = merge(state.get("graph_evidence") or [], hits, top_k=config.top_k)
         update = with_evidence(merged, state.get("items", []))
         update |= {
@@ -291,6 +300,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
         final_state = {**state, "answer": answer, "dropped_claims": len(dropped)}
         return {
             "status": "answered",
+            "draft_answer": state["answer"],
             "answer": answer,
             "final": build_answer_text(final_state, style_graph),
             "trace": [f"finish: answer returned ({len(dropped)} unsupported claim(s) removed)"],

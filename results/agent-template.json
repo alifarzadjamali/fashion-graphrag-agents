@@ -1,0 +1,2417 @@
+{
+  "meta": {
+    "date": "2026-12-19",
+    "cases": 30,
+    "rules": 52,
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "python": "3.12.13",
+    "stylist": "template"
+  },
+  "summary": {
+    "graph": {
+      "answer_rate": 0.9,
+      "claims": 105,
+      "grounded_claim_rate": 1.0,
+      "supported_claim_rate": 0.562,
+      "evidence_precision": 0.519,
+      "mean_revisions": 0,
+      "mean_steps": 5.7,
+      "seconds": 0.5
+    },
+    "vector": {
+      "answer_rate": 0.867,
+      "claims": 108,
+      "grounded_claim_rate": 1.0,
+      "supported_claim_rate": 0.407,
+      "evidence_precision": 0.356,
+      "mean_revisions": 0,
+      "mean_steps": 3.8,
+      "seconds": 0.3
+    },
+    "hybrid": {
+      "answer_rate": 0.9,
+      "claims": 112,
+      "grounded_claim_rate": 1.0,
+      "supported_claim_rate": 0.509,
+      "evidence_precision": 0.453,
+      "mean_revisions": 0,
+      "mean_steps": 5.87,
+      "seconds": 0.5
+    },
+    "adaptive": {
+      "answer_rate": 0.9,
+      "claims": 110,
+      "grounded_claim_rate": 1.0,
+      "supported_claim_rate": 0.536,
+      "evidence_precision": 0.497,
+      "mean_revisions": 0,
+      "mean_steps": 5.13,
+      "seconds": 0.4
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R33",
+        "R34",
+        "R01",
+        "R11",
+        "R35",
+        "R39"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C02",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R09",
+        "R32",
+        "R26",
+        "R02",
+        "R25",
+        "R38"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C03",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R04",
+        "R01",
+        "R06",
+        "R02",
+        "R41",
+        "R11"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C04",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R15",
+        "R16",
+        "R01",
+        "R06",
+        "R11",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 7
+    },
+    {
+      "id": "C05",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R28",
+        "R40",
+        "R45",
+        "R31",
+        "R29"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C06",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R36",
+        "R41",
+        "R26",
+        "R51",
+        "R44"
+      ],
+      "evidence_precision": 0.4,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C07",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R42",
+        "R43",
+        "R08",
+        "R50"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C08",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R51",
+        "R47",
+        "R41",
+        "R46",
+        "R26",
+        "R52"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C09",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R38",
+        "R32",
+        "R25",
+        "R37",
+        "R01",
+        "R11"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C10",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 3,
+      "grounded": 3,
+      "supported": 2,
+      "evidence": [
+        "R27",
+        "R07",
+        "R24"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C11",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R12",
+        "R33",
+        "R34",
+        "R35",
+        "R13",
+        "R22"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C12",
+      "mode": "graph",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C13",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 3,
+      "grounded": 3,
+      "supported": 1,
+      "evidence": [
+        "R37",
+        "R25",
+        "R32"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C14",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R01",
+        "R11",
+        "R03",
+        "R43",
+        "R04",
+        "R02"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C15",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R52",
+        "R48",
+        "R49",
+        "R47",
+        "R46",
+        "R51"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C16",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R19",
+        "R28",
+        "R02",
+        "R09",
+        "R29",
+        "R24"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C17",
+      "mode": "graph",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R13",
+        "R06",
+        "R38",
+        "R12",
+        "R04",
+        "R14"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C18",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R21",
+        "R01",
+        "R11",
+        "R12",
+        "R04",
+        "R02"
+      ],
+      "evidence_precision": 0.16666666666666666,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 7
+    },
+    {
+      "id": "C19",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R23",
+        "R19",
+        "R01",
+        "R11",
+        "R02",
+        "R09"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 7
+    },
+    {
+      "id": "C20",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R41",
+        "R40",
+        "R26",
+        "R31",
+        "R51",
+        "R36"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C21",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R17",
+        "R12",
+        "R06",
+        "R13",
+        "R04",
+        "R27"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 7
+    },
+    {
+      "id": "C22",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R28",
+        "R01",
+        "R06",
+        "R45",
+        "R16",
+        "R29"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C23",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 3,
+      "grounded": 3,
+      "supported": 2,
+      "evidence": [
+        "R43",
+        "R50",
+        "R42"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C24",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R44",
+        "R35",
+        "R33",
+        "R36",
+        "R41",
+        "R26"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 10
+    },
+    {
+      "id": "C25",
+      "mode": "graph",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R27",
+        "R04",
+        "R05",
+        "R01",
+        "R06",
+        "R02"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C26",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R20",
+        "R01",
+        "R11",
+        "R49",
+        "R04",
+        "R02"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C27",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R38",
+        "R46",
+        "R32",
+        "R51",
+        "R47"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C28",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R39",
+        "R01",
+        "R06",
+        "R33",
+        "R10",
+        "R34"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C29",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R41",
+        "R26",
+        "R51",
+        "R36",
+        "R17"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C30",
+      "mode": "graph",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R11",
+        "R01",
+        "R06",
+        "R16",
+        "R10",
+        "R04"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 7
+    },
+    {
+      "id": "C01",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R34",
+        "R33",
+        "R35",
+        "R39",
+        "R38",
+        "R31"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C02",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R09",
+        "R26",
+        "R25",
+        "R31",
+        "R32",
+        "R02"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C03",
+      "mode": "vector",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R02",
+        "R05",
+        "R04",
+        "R25",
+        "R01",
+        "R27"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C04",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R15",
+        "R44",
+        "R40",
+        "R16",
+        "R30",
+        "R08"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C05",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R08",
+        "R10",
+        "R31",
+        "R22",
+        "R29",
+        "R30"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C06",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R36",
+        "R41",
+        "R35",
+        "R44",
+        "R09",
+        "R13"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C07",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R30",
+        "R08",
+        "R50",
+        "R42",
+        "R31",
+        "R49"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C08",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R47",
+        "R35",
+        "R33",
+        "R52",
+        "R51",
+        "R46"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C09",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R38",
+        "R32",
+        "R27",
+        "R40",
+        "R44",
+        "R31"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C10",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R45",
+        "R13",
+        "R30",
+        "R15",
+        "R29",
+        "R27"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C11",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R31",
+        "R09",
+        "R27",
+        "R23",
+        "R05",
+        "R25"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C12",
+      "mode": "vector",
+      "status": "refused",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R43",
+        "R50",
+        "R42",
+        "R31",
+        "R40",
+        "R08"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C13",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R37",
+        "R25",
+        "R38",
+        "R32",
+        "R09",
+        "R39"
+      ],
+      "evidence_precision": 0.16666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C14",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R15",
+        "R11",
+        "R22",
+        "R27",
+        "R05",
+        "R20"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C15",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R49",
+        "R29",
+        "R45",
+        "R15",
+        "R48",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C16",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R19",
+        "R18",
+        "R12",
+        "R24",
+        "R11",
+        "R23"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C17",
+      "mode": "vector",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R13",
+        "R38",
+        "R14",
+        "R27",
+        "R37",
+        "R04"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C18",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R17",
+        "R11",
+        "R28",
+        "R10",
+        "R08",
+        "R24"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C19",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R35",
+        "R45",
+        "R30",
+        "R13",
+        "R36",
+        "R49"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C20",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R40",
+        "R41",
+        "R31",
+        "R36",
+        "R35",
+        "R33"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C21",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R17",
+        "R13",
+        "R30",
+        "R31",
+        "R08",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C22",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R28",
+        "R45",
+        "R10",
+        "R13",
+        "R04",
+        "R29"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C23",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R50",
+        "R43",
+        "R08",
+        "R30",
+        "R49",
+        "R42"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C24",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R44",
+        "R35",
+        "R42",
+        "R30",
+        "R08",
+        "R27"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C25",
+      "mode": "vector",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R05",
+        "R04",
+        "R27",
+        "R01",
+        "R20",
+        "R07"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C26",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R31",
+        "R23",
+        "R22",
+        "R20",
+        "R21",
+        "R24"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C27",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R51",
+        "R49",
+        "R38",
+        "R04",
+        "R29",
+        "R13"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C28",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R39",
+        "R34",
+        "R29",
+        "R40",
+        "R49",
+        "R31"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C29",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R08",
+        "R31",
+        "R23",
+        "R17",
+        "R24",
+        "R22"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C30",
+      "mode": "vector",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R10",
+        "R08",
+        "R15",
+        "R11",
+        "R30",
+        "R31"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C01",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R34",
+        "R33",
+        "R35",
+        "R39",
+        "R01",
+        "R11"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C02",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R09",
+        "R26",
+        "R32",
+        "R25",
+        "R02",
+        "R38"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C03",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R04",
+        "R02",
+        "R01",
+        "R06",
+        "R41",
+        "R11"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C04",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R15",
+        "R16",
+        "R44",
+        "R40",
+        "R30",
+        "R08"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C05",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R31",
+        "R29",
+        "R10",
+        "R28",
+        "R40",
+        "R45"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C06",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R36",
+        "R41",
+        "R44",
+        "R26",
+        "R51",
+        "R09"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C07",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R42",
+        "R08",
+        "R50",
+        "R43"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C08",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R51",
+        "R47",
+        "R52",
+        "R46",
+        "R41",
+        "R26"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C09",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R38",
+        "R32",
+        "R27",
+        "R40",
+        "R44",
+        "R31"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C10",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R27",
+        "R13",
+        "R30",
+        "R07",
+        "R24"
+      ],
+      "evidence_precision": 0.4,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C11",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R31",
+        "R09",
+        "R27",
+        "R23",
+        "R12",
+        "R05"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C12",
+      "mode": "hybrid",
+      "status": "refused",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R43",
+        "R50",
+        "R42",
+        "R31",
+        "R40",
+        "R08"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C13",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R37",
+        "R25",
+        "R32",
+        "R38",
+        "R09"
+      ],
+      "evidence_precision": 0.2,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C14",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R11",
+        "R15",
+        "R22",
+        "R27",
+        "R05",
+        "R20"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C15",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R49",
+        "R48",
+        "R29",
+        "R45",
+        "R15",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C16",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R19",
+        "R18",
+        "R12",
+        "R24",
+        "R11",
+        "R23"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C17",
+      "mode": "hybrid",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R13",
+        "R38",
+        "R14",
+        "R04",
+        "R06",
+        "R12"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 3
+    },
+    {
+      "id": "C18",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R11",
+        "R17",
+        "R28",
+        "R10",
+        "R08",
+        "R24"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 8
+    },
+    {
+      "id": "C19",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R35",
+        "R45",
+        "R30",
+        "R13",
+        "R36",
+        "R49"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C20",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R40",
+        "R41",
+        "R31",
+        "R36",
+        "R26",
+        "R51"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C21",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R17",
+        "R13",
+        "R30",
+        "R31",
+        "R08",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C22",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R28",
+        "R45",
+        "R29",
+        "R01",
+        "R06",
+        "R10"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C23",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R50",
+        "R43",
+        "R42",
+        "R08",
+        "R30",
+        "R49"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 8
+    },
+    {
+      "id": "C24",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R44",
+        "R35",
+        "R42",
+        "R30",
+        "R08",
+        "R27"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C25",
+      "mode": "hybrid",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R27",
+        "R05",
+        "R04",
+        "R01",
+        "R06",
+        "R02"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 3
+    },
+    {
+      "id": "C26",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R20",
+        "R23",
+        "R22",
+        "R21",
+        "R01",
+        "R24"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C27",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R38",
+        "R51",
+        "R49",
+        "R04",
+        "R29",
+        "R46"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C28",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R39",
+        "R34",
+        "R01",
+        "R06",
+        "R33",
+        "R10"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C29",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R08",
+        "R31",
+        "R17",
+        "R24",
+        "R41",
+        "R26"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C30",
+      "mode": "hybrid",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R11",
+        "R10",
+        "R15",
+        "R08",
+        "R30",
+        "R31"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C01",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R33",
+        "R34",
+        "R01",
+        "R11",
+        "R35",
+        "R39"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C02",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R09",
+        "R32",
+        "R26",
+        "R02",
+        "R25",
+        "R38"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C03",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R04",
+        "R01",
+        "R06",
+        "R02",
+        "R41",
+        "R11"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C04",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R15",
+        "R16",
+        "R44",
+        "R40",
+        "R30",
+        "R08"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C05",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R31",
+        "R29",
+        "R10",
+        "R28",
+        "R40",
+        "R45"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C06",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 1,
+      "evidence": [
+        "R36",
+        "R41",
+        "R26",
+        "R51",
+        "R44"
+      ],
+      "evidence_precision": 0.4,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C07",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R42",
+        "R43",
+        "R08",
+        "R50"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C08",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R51",
+        "R47",
+        "R41",
+        "R46",
+        "R26",
+        "R52"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C09",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R38",
+        "R32",
+        "R27",
+        "R40",
+        "R44",
+        "R31"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C10",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 3,
+      "grounded": 3,
+      "supported": 2,
+      "evidence": [
+        "R27",
+        "R07",
+        "R24"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C11",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R31",
+        "R09",
+        "R27",
+        "R23",
+        "R12",
+        "R05"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C12",
+      "mode": "adaptive",
+      "status": "refused",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R43",
+        "R50",
+        "R42",
+        "R31",
+        "R40",
+        "R08"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C13",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 3,
+      "grounded": 3,
+      "supported": 1,
+      "evidence": [
+        "R37",
+        "R25",
+        "R32"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C14",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R11",
+        "R15",
+        "R22",
+        "R27",
+        "R05",
+        "R20"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C15",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R49",
+        "R48",
+        "R29",
+        "R45",
+        "R15",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C16",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R19",
+        "R18",
+        "R12",
+        "R24",
+        "R11",
+        "R23"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C17",
+      "mode": "adaptive",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R13",
+        "R06",
+        "R38",
+        "R12",
+        "R04",
+        "R14"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C18",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R11",
+        "R17",
+        "R28",
+        "R10",
+        "R08",
+        "R24"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 8
+    },
+    {
+      "id": "C19",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R35",
+        "R45",
+        "R30",
+        "R13",
+        "R36",
+        "R49"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 2,
+      "steps": 11
+    },
+    {
+      "id": "C20",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R41",
+        "R40",
+        "R26",
+        "R31",
+        "R51",
+        "R36"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C21",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R17",
+        "R13",
+        "R30",
+        "R31",
+        "R08",
+        "R10"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C22",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R28",
+        "R01",
+        "R06",
+        "R45",
+        "R16",
+        "R29"
+      ],
+      "evidence_precision": 0.6666666666666666,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C23",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R50",
+        "R43",
+        "R42",
+        "R08",
+        "R30",
+        "R49"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 1,
+      "steps": 8
+    },
+    {
+      "id": "C24",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 2,
+      "evidence": [
+        "R44",
+        "R35",
+        "R42",
+        "R30",
+        "R08",
+        "R27"
+      ],
+      "evidence_precision": 0.3333333333333333,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    },
+    {
+      "id": "C25",
+      "mode": "adaptive",
+      "status": "refused",
+      "claims": 0,
+      "grounded": 0,
+      "supported": 0,
+      "evidence": [
+        "R27",
+        "R04",
+        "R05",
+        "R01",
+        "R06",
+        "R02"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 2
+    },
+    {
+      "id": "C26",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R20",
+        "R01",
+        "R11",
+        "R49",
+        "R04",
+        "R02"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C27",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 4,
+      "evidence": [
+        "R38",
+        "R46",
+        "R32",
+        "R51",
+        "R47"
+      ],
+      "evidence_precision": 1.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C28",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R39",
+        "R01",
+        "R06",
+        "R33",
+        "R10",
+        "R34"
+      ],
+      "evidence_precision": 0.8333333333333334,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C29",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 0,
+      "evidence": [
+        "R41",
+        "R26",
+        "R51",
+        "R36",
+        "R17"
+      ],
+      "evidence_precision": 0.0,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 4
+    },
+    {
+      "id": "C30",
+      "mode": "adaptive",
+      "status": "answered",
+      "claims": 4,
+      "grounded": 4,
+      "supported": 3,
+      "evidence": [
+        "R11",
+        "R10",
+        "R15",
+        "R08",
+        "R30",
+        "R31"
+      ],
+      "evidence_precision": 0.5,
+      "revisions": 0,
+      "evidence_retries": 0,
+      "steps": 5
+    }
+  ]
+}

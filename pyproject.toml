@@ -25,6 +25,7 @@ dependencies = [
 [project.scripts]
 fashion-assistant = "src.main:main"
 fashion-graph-mcp = "src.mcp_server:main"
+fashion-eval = "src.evaluation:main"
 
 [build-system]
 requires = ["hatchling>=1.27"]

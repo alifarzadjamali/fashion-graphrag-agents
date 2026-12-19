@@ -119,3 +119,21 @@ def test_request_colours_take_precedence_over_image_colours(deps):
     )
 
     assert state["items"] == ["Colour:olive"]
+
+
+def test_fixed_retrieval_modes():
+    weak = ready(evidence_strength=0.1)
+    assert route(weak, AgentConfig(retrieval="graph")) == "stylist"
+    assert route(ready(), AgentConfig(retrieval="hybrid")) == "vector_retriever"
+    more = ready(
+        vector_evidence=[], answer=Answer("s", [], "t"), critic=CriticReport("more_evidence", 1)
+    )
+    assert route(more, AgentConfig(retrieval="vector")) == "finish"
+
+
+def test_vector_mode_skips_the_graph(deps):
+    deps.config = AgentConfig(retrieval="vector")
+    state = run_agent(build_agent(deps), "Navy blazer with chinos for a smart casual lunch")
+
+    assert "graph_retriever" not in " ".join(state["trace"])
+    assert all(p.retriever == "vector" for p in state["evidence"])

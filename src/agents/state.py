@@ -31,6 +31,7 @@ class AgentState(TypedDict, total=False):
     usable_evidence: list[EvidencePath]
     left_out: list[EvidencePath]
     answer: Answer | None
+    draft_answer: Answer | None
     critic: CriticReport | None
     critic_verdict: str | None
     feedback: str | None
