@@ -68,7 +68,9 @@ def test_critic_verdicts_route_to_finish_stylist_or_retrieval():
 def test_budgets_stop_the_loops():
     drafted = ready(answer=Answer("s", [], "template"))
     revise = drafted | {"critic": CriticReport("revise", 0.5), "revisions": 1}
-    assert route(revise, CONFIG) == "refuse"
+    assert route(revise, CONFIG) == "finish"  # keeps the supported half
+    nothing = drafted | {"critic": CriticReport("revise", 0.0), "revisions": 1}
+    assert route(nothing, CONFIG) == "refuse"
     more = drafted | {"critic": CriticReport("more_evidence", 1.0), "evidence_retries": 2}
     assert route(more, CONFIG) == "finish"
     assert route(ready(step_count=CONFIG.max_steps), CONFIG) == "refuse"

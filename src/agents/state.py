@@ -33,6 +33,7 @@ class AgentState(TypedDict, total=False):
     answer: Answer | None
     critic: CriticReport | None
     critic_verdict: str | None
+    feedback: str | None
 
     next: str
     step_count: int

@@ -26,6 +26,9 @@ def build_answer_text(state, style_graph: StyleGraph) -> str:
         )
         ids = ", ".join(p.rule_id for p in left_out)
         lines += ["", f"Left out because you avoid {avoided}: {ids}."]
+    dropped = state.get("dropped_claims", 0)
+    if dropped:
+        lines += ["", f"Removed {dropped} suggestion(s) the critic could not match to a rule."]
     caveat = build_answer_caveat(state, None)
     if caveat:
         lines += ["", caveat]

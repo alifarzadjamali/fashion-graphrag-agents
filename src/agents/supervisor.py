@@ -20,11 +20,12 @@ revisions          times the critic sent the draft back to the stylist
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.store.base import BaseStore
 
+from src.agents.claims import claim_problem
 from src.agents.memory import (
     Preferences,
     apply_preferences,
@@ -102,7 +103,10 @@ def route(state: AgentState, config: AgentConfig) -> str:
     if critic.verdict == "accept":
         return "finish"
     if critic.verdict == "revise":
-        return "stylist" if state.get("revisions", 0) < config.max_revisions else "refuse"
+        if state.get("revisions", 0) < config.max_revisions:
+            return "stylist"
+        # Out of revisions: keep the supported claims if there are any.
+        return "finish" if critic.supported_claim_rate > 0 else "refuse"
     if critic.verdict == "more_evidence":
         if not state.get("items") and not state.get("context"):
             return "refuse"  # nothing to expand from: more hops cannot help
@@ -131,6 +135,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             "answer": None,
             "critic": None,
             "critic_verdict": None,
+            "feedback": None,
             "hops": config.hops,
             "step_count": 0,
             "evidence_retries": 0,
@@ -167,7 +172,12 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
             }
             note = f" (retry {update['evidence_retries']}, hops={update['hops']})"
         elif decision == "stylist" and verdict == "revise":
-            update |= {"revisions": state["revisions"] + 1, "answer": None, "critic": None}
+            update |= {
+                "revisions": state["revisions"] + 1,
+                "feedback": state["critic"].feedback,
+                "answer": None,
+                "critic": None,
+            }
             note = f" (revision {update['revisions']})"
         update["trace"] = [
             f"supervisor: next={decision}{note} "
@@ -247,7 +257,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
         return update
 
     def stylist(state: AgentState) -> dict:
-        feedback = state["critic"].feedback if state.get("revisions") else None
+        feedback = state.get("feedback")
         preferences = Preferences(**state.get("preferences", {}))
         usable, left_out = apply_preferences(state["evidence"], preferences)
         answer = deps.stylist.write(state["request"], usable, feedback)
@@ -262,7 +272,7 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
         }
 
     def critic(state: AgentState) -> dict:
-        report = review(state, config)
+        report = review(state, config, style_graph)
         return {
             "critic": report,
             "critic_verdict": report.verdict,
@@ -273,10 +283,17 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
         }
 
     def finish(state: AgentState) -> dict:
+        answer = state["answer"]
+        dropped = set(state["critic"].unsupported) if state.get("critic") else set()
+        if dropped:
+            kept = [s for s in answer.suggestions if s.text not in dropped]
+            answer = replace(answer, suggestions=kept)
+        final_state = {**state, "answer": answer, "dropped_claims": len(dropped)}
         return {
             "status": "answered",
-            "final": build_answer_text(state, style_graph),
-            "trace": ["finish: answer returned"],
+            "answer": answer,
+            "final": build_answer_text(final_state, style_graph),
+            "trace": [f"finish: answer returned ({len(dropped)} unsupported claim(s) removed)"],
         }
 
     def refuse(state: AgentState) -> dict:
@@ -315,22 +332,26 @@ def build_agent(deps: AgentDeps, *, checkpointer=None, store=None):
     return builder.compile(checkpointer=checkpointer, store=store)
 
 
-def review(state: AgentState, config: AgentConfig) -> CriticReport:
-    """Check citations first, then whether the evidence is strong enough."""
+def review(state: AgentState, config: AgentConfig, style_graph: StyleGraph) -> CriticReport:
+    """Check every claim against its cited rules, then the strength of the evidence."""
     answer = state["answer"]
-    known = {path.rule_id for path in state.get("usable_evidence", state.get("evidence", []))}
-    unsupported = [
-        s.text for s in answer.suggestions if not s.rule_ids or not set(s.rule_ids) <= known
-    ]
+    usable = state.get("usable_evidence", state.get("evidence", []))
+    known = {path.rule_id: path for path in usable}
+    problems, unsupported = [], []
+    for suggestion in answer.suggestions:
+        problem = claim_problem(suggestion, known, style_graph)
+        if problem:
+            problems.append(f"'{suggestion.text}' {problem}")
+            unsupported.append(suggestion.text)
     total = len(answer.suggestions)
-    rate = (total - len(unsupported)) / total if total else 0.0
-    if not total or unsupported:
-        cited = sorted(known)
+    rate = (total - len(problems)) / total if total else 0.0
+    if not total or problems:
         return CriticReport(
             "revise",
             rate,
             unsupported,
-            f"{len(unsupported)} suggestion(s) cite no retrieved rule; cite only {cited}.",
+            f"{len(problems)} of {total} suggestion(s) unsupported: {'; '.join(problems)}. "
+            f"Cite only {sorted(known)} and keep each claim's meaning the same as its rule.",
         )
     strength = state.get("evidence_strength", 0.0)
     if strength < config.min_strength:
