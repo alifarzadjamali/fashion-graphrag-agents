@@ -1,6 +1,6 @@
 # Fashion graph agents
 
-[![Checks](https://github.com/alifarzadjamali/agentic-fashion-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/alifarzadjamali/agentic-fashion-assistant/actions/workflows/ci.yml)
+[![Checks](https://github.com/alifarzadjamali/fashion-graphrag-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/alifarzadjamali/fashion-graphrag-agents/actions/workflows/ci.yml)
 
 A LangGraph supervisor runs five worker agents over a styling **knowledge graph**.
 It retrieves evidence with **GraphRAG** (k-hop paths with conditions and sources),
@@ -80,7 +80,7 @@ Use the graph from any MCP host:
   "mcpServers": {
     "fashion-graph": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/agentic-fashion-assistant", "fashion-graph-mcp"]
+      "args": ["run", "--directory", "/path/to/fashion-graphrag-agents", "fashion-graph-mcp"]
     }
   }
 }
